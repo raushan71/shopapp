@@ -1,14 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:itrsp_shop/config/app_color.dart';
 import 'package:itrsp_shop/config/theme.dart';
 import 'package:itrsp_shop/controllers/misc/misc_controller.dart';
-import 'package:itrsp_shop/generated/l10n.dart';
 import 'package:itrsp_shop/models/eCommerce/product/product_details.dart';
 import 'package:itrsp_shop/views/eCommerce/products/components/iframe_card.dart';
-import 'package:itrsp_shop/views/eCommerce/products/components/product_image_zoom_dialog.dart';
+import 'package:itrsp_shop/views/eCommerce/products/components/product_image_zoom.dart';
 import 'package:itrsp_shop/views/eCommerce/products/components/video_player.dart';
 
 import '../../../../config/app_constants.dart';
@@ -82,29 +80,17 @@ class _ProductImagePageViewState extends ConsumerState<ProductImagePageView> {
               final media = displayMedia[index];
               final fileSystem = media.type;
               if (fileSystem == FileSystem.image.name) {
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => _openImageZoom(media),
-                      child: CachedNetworkImage(
-                        imageUrl: media.thumbnail ?? media.url ?? '',
-                        fit: BoxFit.contain,
-                        errorWidget: (_, __, ___) =>
-                            const Icon(Icons.broken_image_outlined),
-                      ),
-                    ),
-                    PositionedDirectional(
-                      end: 16.w,
-                      bottom: 16.h,
-                      child: IconButton.filledTonal(
-                        tooltip: S.of(context).zoomImage,
-                        onPressed: () => _openImageZoom(media),
-                        icon: const Icon(Icons.zoom_in),
-                      ),
-                    ),
-                  ],
+                return ProductImageZoom(
+                  key: ValueKey((
+                    widget.productDetails.product.id,
+                    media.id,
+                    media.url,
+                  )),
+                  imageUrl: media.url?.trim().isNotEmpty == true
+                      ? media.url!
+                      : media.thumbnail ?? '',
+                  thumbnailUrl: media.thumbnail,
+                  productName: widget.productDetails.product.name,
                 );
               } else if (fileSystem == FileSystem.file.name) {
                 return VideoPlayer(videoUrl: media.url ?? '');
@@ -147,19 +133,6 @@ class _ProductImagePageViewState extends ConsumerState<ProductImagePageView> {
           ),
         ),
       ],
-    );
-  }
-
-  void _openImageZoom(Thumbnail media) {
-    showDialog<void>(
-      context: context,
-      builder: (_) => ProductImageZoomDialog(
-        imageUrl: media.url?.trim().isNotEmpty == true
-            ? media.url!
-            : media.thumbnail ?? '',
-        thumbnailUrl: media.thumbnail,
-        productName: widget.productDetails.product.name,
-      ),
     );
   }
 }
