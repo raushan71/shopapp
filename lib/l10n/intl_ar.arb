@@ -370,6 +370,8 @@
   "returnRequestsLoadFailed": "تعذر تحميل طلبات الإرجاع.",
   "viewReturnRequest": "عرض طلب الإرجاع",
   "retry": "إعادة المحاولة",
+  "zoomImage": "تكبير الصورة",
+  "imageZoomHint": "باعد بين إصبعيك للتكبير. انقر مرتين للتكبير أو إعادة ضبط الحجم.",
   "orderReturnSuccess": "تم إرسال طلبك بنجاح!",
   "goToMyOrders": "اذهب إلى طلباتي",
   "collectionAddress": "عنوان التجميع",

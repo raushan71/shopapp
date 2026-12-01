@@ -163,6 +163,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "guest": MessageLookupByLibrary.simpleMessage("حساب زائر"),
     "hWtheProduct": MessageLookupByLibrary.simpleMessage("كيف كان المنتج؟"),
     "home": MessageLookupByLibrary.simpleMessage("بيت"),
+    "imageZoomHint": MessageLookupByLibrary.simpleMessage(
+      "باعد بين إصبعيك للتكبير. انقر مرتين للتكبير أو إعادة ضبط الحجم.",
+    ),
     "isRequired": MessageLookupByLibrary.simpleMessage("مطلوب!"),
     "justForYou": MessageLookupByLibrary.simpleMessage("فقط لك"),
     "keepReturnRequest": MessageLookupByLibrary.simpleMessage(
@@ -383,5 +386,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yourOrderHasBeenPlaced": MessageLookupByLibrary.simpleMessage(
       "لقد تم تقديم طلبك!",
     ),
+    "zoomImage": MessageLookupByLibrary.simpleMessage("تكبير الصورة"),
   };
 }

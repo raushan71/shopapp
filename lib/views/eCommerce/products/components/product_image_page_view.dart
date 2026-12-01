@@ -5,18 +5,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:itrsp_shop/config/app_color.dart';
 import 'package:itrsp_shop/config/theme.dart';
 import 'package:itrsp_shop/controllers/misc/misc_controller.dart';
+import 'package:itrsp_shop/generated/l10n.dart';
 import 'package:itrsp_shop/models/eCommerce/product/product_details.dart';
 import 'package:itrsp_shop/views/eCommerce/products/components/iframe_card.dart';
+import 'package:itrsp_shop/views/eCommerce/products/components/product_image_zoom_dialog.dart';
 import 'package:itrsp_shop/views/eCommerce/products/components/video_player.dart';
 
 import '../../../../config/app_constants.dart';
 
 class ProductImagePageView extends ConsumerStatefulWidget {
   final ProductDetails productDetails;
-  const ProductImagePageView({
-    super.key,
-    required this.productDetails,
-  });
+  const ProductImagePageView({super.key, required this.productDetails});
 
   @override
   ConsumerState<ProductImagePageView> createState() =>
@@ -51,7 +50,8 @@ class _ProductImagePageViewState extends ConsumerState<ProductImagePageView> {
     final currentPage = ref.watch(currentPageController);
     final selectedColorIndex = ref.watch(selectedProductColorIndex);
     final productColors = widget.productDetails.product.colors;
-    final variantMedia = selectedColorIndex != null &&
+    final variantMedia =
+        selectedColorIndex != null &&
             selectedColorIndex >= 0 &&
             selectedColorIndex < productColors.length
         ? productColors[selectedColorIndex].media
@@ -82,21 +82,37 @@ class _ProductImagePageViewState extends ConsumerState<ProductImagePageView> {
               final media = displayMedia[index];
               final fileSystem = media.type;
               if (fileSystem == FileSystem.image.name) {
-                return CachedNetworkImage(
-                  imageUrl: media.thumbnail ?? '',
-                  fit: BoxFit.contain,
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _openImageZoom(media),
+                      child: CachedNetworkImage(
+                        imageUrl: media.thumbnail ?? media.url ?? '',
+                        fit: BoxFit.contain,
+                        errorWidget: (_, __, ___) =>
+                            const Icon(Icons.broken_image_outlined),
+                      ),
+                    ),
+                    PositionedDirectional(
+                      end: 16.w,
+                      bottom: 16.h,
+                      child: IconButton.filledTonal(
+                        tooltip: S.of(context).zoomImage,
+                        onPressed: () => _openImageZoom(media),
+                        icon: const Icon(Icons.zoom_in),
+                      ),
+                    ),
+                  ],
                 );
               } else if (fileSystem == FileSystem.file.name) {
-                return VideoPlayer(
-                  videoUrl: media.url ?? '',
-                );
+                return VideoPlayer(videoUrl: media.url ?? '');
               } else {
                 return Container(
                   padding: EdgeInsets.only(top: 100.h),
                   width: double.infinity,
-                  child: IframeCard(
-                    iframeUrl: media.url ?? '',
-                  ),
+                  child: IframeCard(iframeUrl: media.url ?? ''),
                 );
               }
             },
@@ -120,7 +136,7 @@ class _ProductImagePageViewState extends ConsumerState<ProductImagePageView> {
                   decoration: BoxDecoration(
                     color: currentPage == index
                         ? colors(context).light
-                        : colors(context).accentColor!.withOpacity(0.5),
+                        : colors(context).accentColor!.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(30.sp),
                   ),
                   height: 8.h,
@@ -129,8 +145,21 @@ class _ProductImagePageViewState extends ConsumerState<ProductImagePageView> {
               ).toList(),
             ),
           ),
-        )
+        ),
       ],
+    );
+  }
+
+  void _openImageZoom(Thumbnail media) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => ProductImageZoomDialog(
+        imageUrl: media.url?.trim().isNotEmpty == true
+            ? media.url!
+            : media.thumbnail ?? '',
+        thumbnailUrl: media.thumbnail,
+        productName: widget.productDetails.product.name,
+      ),
     );
   }
 }

@@ -268,6 +268,8 @@
   "returnRequestsLoadFailed": "ফেরতের অনুরোধ লোড করা যায়নি।",
   "viewReturnRequest": "ফেরতের অনুরোধ দেখুন",
   "retry": "আবার চেষ্টা করুন",
+  "zoomImage": "ছবি বড় করুন",
+  "imageZoomHint": "দুই আঙুল দিয়ে ছবি বড় বা ছোট করুন। বড় করতে বা আগের আকারে ফিরতে দুবার ট্যাপ করুন।",
  "orderReturnSuccess": "আপনার অনুরোধ সফলভাবে পাঠানো হয়েছে!",
   "goToMyOrders": "আমার অর্ডারে যান",
    "collectionAddress": "সংগ্রহের ঠিকানা",

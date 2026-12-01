@@ -187,6 +187,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "guest": MessageLookupByLibrary.simpleMessage("অতিথি ব্যবহারকারী"),
     "hWtheProduct": MessageLookupByLibrary.simpleMessage("পণ্যটি কেমন ছিল?"),
     "home": MessageLookupByLibrary.simpleMessage("হোম"),
+    "imageZoomHint": MessageLookupByLibrary.simpleMessage(
+      "দুই আঙুল দিয়ে ছবি বড় বা ছোট করুন। বড় করতে বা আগের আকারে ফিরতে দুবার ট্যাপ করুন।",
+    ),
     "isRequired": MessageLookupByLibrary.simpleMessage("বাধ্যতামূলক।"),
     "justForYou": MessageLookupByLibrary.simpleMessage("আপনার জন্য"),
     "keepReturnRequest": MessageLookupByLibrary.simpleMessage("অনুরোধ রাখুন"),
@@ -417,5 +420,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yourOrderHasBeenPlaced": MessageLookupByLibrary.simpleMessage(
       "আপনার অর্ডার দেওয়া হয়েছে!",
     ),
+    "zoomImage": MessageLookupByLibrary.simpleMessage("ছবি বড় করুন"),
   };
 }

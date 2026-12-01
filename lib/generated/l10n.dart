@@ -1834,6 +1834,21 @@ class S {
     return Intl.message('Retry', name: 'retry', desc: '', args: []);
   }
 
+  /// `Zoom image`
+  String get zoomImage {
+    return Intl.message('Zoom image', name: 'zoomImage', desc: '', args: []);
+  }
+
+  /// `Pinch to zoom. Double-tap to zoom in or reset.`
+  String get imageZoomHint {
+    return Intl.message(
+      'Pinch to zoom. Double-tap to zoom in or reset.',
+      name: 'imageZoomHint',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Your request has been successfully submitted!`
   String get orderReturnSuccess {
     return Intl.message(

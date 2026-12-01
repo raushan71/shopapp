@@ -232,6 +232,8 @@
   "returnRequestsLoadFailed": "Unable to load return requests.",
   "viewReturnRequest": "View return request",
   "retry": "Retry",
+  "zoomImage": "Zoom image",
+  "imageZoomHint": "Pinch to zoom. Double-tap to zoom in or reset.",
   "orderReturnSuccess": "Your request has been successfully submitted!",
   "goToMyOrders": "Go to My Orders",
   "collectionAddress": "Collection Address",

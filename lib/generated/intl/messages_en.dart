@@ -183,6 +183,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "hours": MessageLookupByLibrary.simpleMessage("Hours"),
+    "imageZoomHint": MessageLookupByLibrary.simpleMessage(
+      "Pinch to zoom. Double-tap to zoom in or reset.",
+    ),
     "isRequired": MessageLookupByLibrary.simpleMessage("is required!"),
     "justForYou": MessageLookupByLibrary.simpleMessage("Just For You"),
     "keepReturnRequest": MessageLookupByLibrary.simpleMessage("Keep request"),
@@ -413,5 +416,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yourOrderHasBeenPlaced": MessageLookupByLibrary.simpleMessage(
       "Your order has been\n placed!",
     ),
+    "zoomImage": MessageLookupByLibrary.simpleMessage("Zoom image"),
   };
 }
